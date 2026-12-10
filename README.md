@@ -19,6 +19,7 @@ Hourly bike-rental demand over two full years (2011–2012): 17,544 hours, 3,334
 ```bash
 pip install -r requirements.txt
 jupyter notebook Bike_Rental_EDA.ipynb
+streamlit run dashboard.py
 ```
 
 ## Demand forecasting (Bike_Rental_Forecasting.ipynb)
@@ -33,3 +34,11 @@ Gradient boosting on weather + calendar features, evaluated on a time-based spli
 | HistGB + lag features (24h/168h) | **49.3** |
 
 Mean demand is 190/hour, so the final model is off by about a quarter of typical demand. Error peaks at 17:00 (125.8) — the evening commute is where weather swings bite hardest. At this accuracy the forecast supports pre-positioning bikes before peaks and holding back rebalancing on bad-weather days.
+
+## Interactive dashboard (dashboard.py)
+
+A Streamlit app over the same data: sidebar filters for season, weather, and date range; KPI cards for total revenue, casual vs registered riders, and total rentals; Plotly charts for revenue by year and quarter and demand patterns. Data loading is cached so filters stay responsive.
+
+```bash
+streamlit run dashboard.py
+```
