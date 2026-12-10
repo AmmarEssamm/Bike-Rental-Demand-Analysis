@@ -21,6 +21,15 @@ pip install -r requirements.txt
 jupyter notebook Bike_Rental_EDA.ipynb
 ```
 
-## Next step: demand forecasting
+## Demand forecasting (Bike_Rental_Forecasting.ipynb)
 
-The EDA points straight at a forecasting problem: predict next-hour demand from weather + calendar features so bikes can be rebalanced before peaks. A gradient-boosting baseline on these features cuts hourly MAE from 178.6 (naive mean) to about 53 rentals/hour — the modeling notebook is in progress.
+Gradient boosting on weather + calendar features, evaluated on a time-based split (train on the past, test on the future):
+
+| Model | Test MAE (rentals/hour) |
+|---|---|
+| Naive (training mean) | 178.6 |
+| Ridge regression | 114.6 |
+| HistGradientBoosting | 53.4 |
+| HistGB + lag features (24h/168h) | **49.3** |
+
+Mean demand is 190/hour, so the final model is off by about a quarter of typical demand. Error peaks at 17:00 (125.8) — the evening commute is where weather swings bite hardest. At this accuracy the forecast supports pre-positioning bikes before peaks and holding back rebalancing on bad-weather days.
